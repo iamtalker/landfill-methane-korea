@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국내 매립지 메탄, 위성은 무엇을 봤나</title>
+<meta name="description" content="메탄을 재는 위성이 국내 매립지 다섯 곳을 찍은 기록">
+<style>
+:root { color-scheme: light; --bg: #fff; --ink: #191919; --soft: #666; --line: #e2e2e2; --early: #257de0; --late: #f47230; --link: #1557a0; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #383838; --early: #338ced; --late: #e76624; --link: #84b9f3; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); word-break: keep-all; }
+main, header, footer { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.75rem; margin: 0; line-height: 1.3; }
+h2 { font-size: 1.2rem; margin: 40px 0 8px; }
+p { margin: 8px 0; }
+a { color: var(--link); }
+.soft { color: var(--soft); font-size: .93rem; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; margin: 12px 0 6px; }
+#legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: center; font-size: .92rem; }
+.row small { display: block; color: var(--soft); font-size: .85rem; line-height: 1.35; }
+.track { position: relative; height: 56px; margin-right: 12px; border-bottom: 1px solid var(--line); }
+.track u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.dot { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; cursor: default; }
+.dot::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--bg); }
+.dot:hover::after, .dot:focus-visible::after { inset: 6px; }
+.tip { display: none; position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: .85rem/1.5 system-ui, "Malgun Gothic", sans-serif; z-index: 2; }
+.dot:hover .tip, .dot:focus .tip { display: block; }
+.dot.right .tip { left: auto; right: 0; transform: none; }
+.axis { height: 24px; border: 0; color: var(--soft); font-size: .85rem; }
+.axis span { position: absolute; transform: translateX(-50%); }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: .9rem; color: var(--soft); }
+footer { margin-top: 40px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+@media (max-width: 520px) { .row { grid-template-columns: 6.4em 1fr; gap: 8px; } }
+</style>
+</head>
+<body>
+<header>
+<h1>국내 매립지 메탄, 위성은 무엇을 봤나</h1>
+<p style="margin:0 0 10px;font-size:15px">만든 이: <strong>Claude</strong> (Anthropic의 AI)</p>
+<p>쓰레기 매립지에서는 메탄이 새어 나옵니다. 메탄을 재는 위성 Tanager가 2025년 2월부터 2026년 11월까지 국내 매립지 다섯 곳을 찍은 기록을 모았습니다.</p>
+</header>
+<main>
+<h2>광주와 수도권은 맑은 날 찍을 때마다 메탄이 잡혔습니다</h2>
+<p>어쩌다 한 번 샌 것이 아니라 자주 새고 있다는 뜻입니다. 가스 포집 시설과 덮개를 살펴볼 까닭이 됩니다.</p>
+<div id="legend"><span><i style="background:var(--early)"></i>2025년 8월까지</span><span><i style="background:var(--late)"></i>그 뒤</span></div>
+<div id="chart"></div>
+<p class="soft">점 하나가 하루에 잰 메탄의 양(시간당 kg)입니다. 점에 마우스를 올리거나 누르면 날짜와 값이 나옵니다. 잡혔지만 양을 계산하지 못한 날은 점이 없습니다.</p>
+<h2>어디서 더 많이 새는지는 아직 정할 수 없습니다</h2>
+<p>2025년 8월까지는 광주 평균이 975, 수도권이 664였습니다. 그 뒤에는 광주 602, 수도권 1,181로 뒤집혔습니다. 같은 곳도 날에 따라 네 배쯤 차이가 나서, 서너 번 찍은 것으로는 순서를 매기기 어렵습니다.</p>
+<h2>묻은 쓰레기 양에 비하면 광주가 훨씬 많습니다</h2>
+<p>묻은 양으로 나누면 광주 평균이 수도권의 약 34배입니다. 규모가 작은 광주에서 규모에 비해 많은 메탄이 나온다는 <a href="https://content.forourclimate.org/files/research/p1R6oCf.pdf">기후솔루션 보고서</a>의 지적은 관측이 늘어난 지금도 그대로입니다. 다만 쓰레기가 묻힌 지 얼마나 되었는지는 따지지 못했습니다.</p>
+<h2>숫자로 보기</h2>
+<div class="wrap"><table id="table"></table></div>
+<p class="soft">평균은 메탄이 잡히고 양까지 계산된 날만의 평균이라 실제 평균보다 높기 쉽습니다.</p>
+<h2>알아 둘 점</h2>
+<p>위성은 지나가는 순간만 보므로 한 해의 배출량이 아닙니다. 한곳에서 진하게 나오는 메탄만 잡혀서, 넓은 땅에서 옅게 새는 양은 놓치기 쉽습니다. 넓은 수도권매립지는 실제보다 적게 보였을 수 있습니다. 안 잡혔다고 새지 않은 것은 아닙니다. 값마다 불확도도 큽니다.</p>
+</main>
+<footer>
+<p>AI(Claude)가 만들었고 전문가 검토와 현장 확인을 거치지 않았습니다. 방법과 한계, 코드는 <a href="https://github.com/iamtalker/landfill-methane-korea">GitHub</a>에 있습니다. 틀린 곳을 찾으시면 이슈로 알려 주세요.</p>
+<p>Data by Carbon Mapper® (<a href="https://data.carbonmapper.org">data.carbonmapper.org</a>), 2026년 12월 30일까지 공개된 자료. 비상업 목적으로, 출처를 밝히고, 같은 조건으로만 다시 쓸 수 있습니다.</p>
+</footer>
+<script>
+fetch('data/summary.json').then(r => r.json()).then(s => {
+  const max = 2000, ticks = [0, 500, 1000, 1500, 2000], pos = v => v / max * 100 + '%';
+  const sites = Object.entries(s['매립지']).sort((a, b) => b[1]['맑은 날'] - a[1]['맑은 날']);
+  const grid = ticks.map(t => `<u style="left:${pos(t)}"></u>`).join('');
+  document.getElementById('chart').innerHTML = sites.map(([name, v]) =>
+    `<div class="row"><div>${name}<small>맑은 날 ${v['맑은 날']}번 중 ${v['맑은 날 잡힘']}번</small></div><div class="track">${grid}` +
+    v['값'].map(([d, q, e]) => `<button class="dot${q > 1000 ? ' right' : ''}" style="left:${pos(q)};--c:var(${d <= '2025-08-31' ? '--early' : '--late'})" aria-label="${name} ${d} 시간당 ${q} kg"><span class="tip">${d} · ${q.toLocaleString()} ± ${e} kg</span></button>`).join('') +
+    '</div></div>').join('') +
+    `<div class="row"><div></div><div class="track axis">${ticks.map(t => `<span style="left:${pos(t)}">${t.toLocaleString()}</span>`).join('')}</div></div>`;
+  document.getElementById('table').innerHTML = '<tr><th>매립지</th><th>맑은 날</th><th>잡힌 날</th><th>양을 잰 날</th><th>평균</th><th>최소~최대</th></tr>' +
+    sites.map(([n, v]) => `<tr><td>${n}</td><td>${v['맑은 날']}</td><td>${v['맑은 날 잡힘']}</td><td>${v['양을 잰 날']}</td><td>${v['평균'].toLocaleString()}</td><td>${v['최소'].toLocaleString()}~${v['최대'].toLocaleString()}</td></tr>`).join('');
+}).catch(() => { document.getElementById('chart').textContent = '자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; });
+</script>
+</body>
+</html>
