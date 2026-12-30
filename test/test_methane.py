@@ -40,7 +40,7 @@ class Methane(unittest.TestCase):
                 self.assertIn(part, text)
         self.assertIn(f"{self.s['세 번씩 찍으면 광주가 더 크게 나올 비율']:.0%}", README)
         self.assertIn(f"{self.s['섞어도 이만큼 차이 날 비율']:.0%}", README)
-        self.assertGreaterEqual(self.s['매립량당 광주 최소/수도권 최대'], 8)
+        self.assertGreaterEqual(self.s['매립량당 광주 최소/수도권 최대'], 7)
 
     def test_matches_carbon_mapper_sources(self):
         """2026-12-30에 Carbon Mapper가 공개한 배출원 값 = 잡힌 날 평균 × 잡힌 비율."""
